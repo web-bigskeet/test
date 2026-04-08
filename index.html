@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
@@ -18,7 +18,14 @@
 <body>
     <div id="app">
         <div class="header">
-            <h1>访客登记</h1>
+            <div class="header-inner">
+                <div class="header-title">
+                    <span class="header-mark" aria-hidden="true"></span>
+                    <!-- <i class="fas fa-clipboard-list" aria-hidden="true"></i> -->
+                    <span>访客登记</span>
+                </div>
+                <div class="header-subtitle">请填写真实信息，便于现场快速核验</div>
+            </div>
         </div>
         <div class="container">
 
@@ -182,13 +189,13 @@
                     return;
                 }
 
-                //  if (!formData.department) {
-                //    vant.showToast({
-                //      message: '请选择到访部门',
-                //    position: 'top',
-                //});
-                //return;
-                //}
+                if (!formData.department) {
+                    vant.showToast({
+                        message: '请选择到访部门',
+                        position: 'top',
+                    });
+                    return;
+                }
 
                 if (!formData.reason.trim()) {
                     vant.showToast({
@@ -390,20 +397,53 @@
     }
 
     .header {
-        background-color: white;
-        padding: 18px 0;
-        text-align: center;
         position: sticky;
         top: 0;
         z-index: 10;
-        box-shadow: var(--shadow);
-        margin-bottom: 15px;
+        margin-bottom: 12px;
+        padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        color: var(--text-primary);
     }
 
-    .header h1 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        color: var(--text-primary);
+    .header-inner {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .header-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+        line-height: 1.2;
+    }
+
+    .header-mark {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--primary-color);
+        box-shadow: 0 0 0 4px rgba(26, 147, 111, 0.14);
+        flex: 0 0 auto;
+    }
+
+    .header-title i {
+        font-size: 16px;
+        color: var(--primary-color);
+        opacity: 0.95;
+    }
+
+    .header-subtitle {
+        margin-top: 6px;
+        font-size: 12.5px;
+        color: rgba(51, 51, 51, 0.70);
     }
 
     .card {
