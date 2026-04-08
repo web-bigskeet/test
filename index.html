@@ -79,11 +79,43 @@
 
             </div>
             <div id="success-message" class="success-message" v-if="successVisible">
-                <div class="success-icon">
-                    <i class="fas fa-check-circle"></i>
+                <div class="success-card">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>访客信息提交成功</h2>
+                    <p class="success-subtitle">请核对以下信息，便于现场快速确认</p>
+
+                    <div class="success-info">
+                        <div class="info-row">
+                            <span class="info-label">访客姓名</span>
+                            <span class="info-value">{{ formData.visitName || '-' }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">访客手机号</span>
+                            <span class="info-value">{{ formData.visitPhone || '-' }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">到访部门</span>
+                            <span class="info-value">{{ formData.department || '-' }}</span>
+                        </div>
+                        <div class="info-row" v-if="formData.employee">
+                            <span class="info-label">访问人员</span>
+                            <span class="info-value">{{ formData.employee }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">访问事由</span>
+                            <span class="info-value">{{ formData.reason || '-' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="success-actions">
+                        <van-button type="default" id="back-btn" style="width:100%" class="submit-btn secondary"
+                            @click="resetForm">返回重新填写</van-button>
+                        <!-- <button id="back-btn" style="width:100%" class="submit-btn secondary"
+                            @click="resetForm">返回重新填写</button> -->
+                    </div>
                 </div>
-                <h2>访客信息提交成功</h2>
-                <button id="back-btn" class="submit-btn" @click="resetForm">返回重新填写</button>
             </div>
         </div>
     </div>
@@ -351,8 +383,8 @@
     .container {
         max-width: 500px;
         margin: 0 auto;
-        height: 100vh;
-        height: 100dvh;
+        height: calc(100vh - 66px);
+        /* height: 100dvh; */
         padding: 0 15px;
         position: relative;
     }
@@ -490,29 +522,103 @@
 
     .success-message {
         display: flex;
-        flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
+        padding: 18px 15px;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .success-card {
+        width: min(520px, 100%);
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px 20px 18px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
         text-align: center;
-        padding: 40px 20px;
-        height: 100vh;
+        animation: fadeIn 0.4s ease forwards;
+        max-height: calc(100dvh - 120px);
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 10px;
     }
 
     .success-icon {
         font-size: 3.5rem;
         color: var(--success-color);
-        margin-bottom: 20px;
+        margin-bottom: 12px;
     }
 
     .success-message h2 {
         font-size: 1.5rem;
-        margin-bottom: 15px;
+        margin-bottom: 10px;
         color: var(--success-color);
     }
 
     .success-message p {
         color: var(--text-secondary);
         margin-bottom: 25px;
+    }
+
+    .success-subtitle {
+        margin-top: -6px;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+    }
+
+    .success-info {
+        border: none;
+        border-radius: 12px;
+        padding: 0;
+        background: transparent;
+        text-align: left;
+        margin-bottom: 16px;
+    }
+
+    .info-row {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 12px;
+        padding: 12px 12px;
+        background: #fafbfc;
+        border: 1px solid #eef2f7;
+        border-radius: 12px;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+    }
+
+    .info-row+.info-row {
+        border-top: none;
+        margin-top: 10px;
+    }
+
+    .info-label {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+
+    .info-value {
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        font-weight: 600;
+        word-break: break-word;
+        line-height: 1.55;
+    }
+
+    .success-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .submit-btn.secondary {
+        background: #f3f4f6;
+        color: var(--text-primary);
+        box-shadow: none;
+    }
+
+    .submit-btn.secondary:hover {
+        background: #e9ecef;
+        box-shadow: none;
     }
 
     @keyframes fadeIn {
